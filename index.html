@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software-Arten — Wer macht was?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <p class="eyebrow">Fachwirt Digitalisierung · Algorithmen &amp; Software</p>
+      <h1>Software-Arten — von der Hardware bis zum Klick</h1>
+      <p class="subtitle">
+        Wähle eine Aktion und sieh, durch welche Software-Schichten deine Anfrage wandert.
+      </p>
+    </header>
+
+    <section class="actions" aria-label="Beispielaktionen">
+      <button class="action is-active" data-action="word">
+        <span class="action__icon">📄</span>
+        <span class="action__label">Datei in Word speichern</span>
+      </button>
+      <button class="action" data-action="browser">
+        <span class="action__icon">🌐</span>
+        <span class="action__label">Webseite laden</span>
+      </button>
+      <button class="action" data-action="spotify">
+        <span class="action__icon">🎵</span>
+        <span class="action__label">Spotify-Song abspielen</span>
+      </button>
+      <button class="action" data-action="photoshop">
+        <span class="action__icon">🖼️</span>
+        <span class="action__label">Foto-Filter in Photoshop</span>
+      </button>
+      <button class="action" data-action="explore">
+        <span class="action__icon">🔍</span>
+        <span class="action__label">Nur erkunden</span>
+      </button>
+    </section>
+
+    <section class="stage">
+      <div class="scene">
+        <div class="user-marker" aria-hidden="true">
+          <span class="user-marker__avatar">👤</span>
+          <span class="user-marker__label">Nutzer</span>
+        </div>
+
+        <div class="stack" id="stack">
+          <button class="layer" data-layer="application" aria-pressed="false">
+            <div class="layer__top">
+              <div class="layer__face layer__face--top"></div>
+              <div class="layer__face layer__face--side"></div>
+              <div class="layer__face layer__face--front">
+                <span class="layer__title">Anwendungssoftware</span>
+                <span class="layer__hint">Word · SAP · Browser · Spiele</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="layer" data-layer="support" aria-pressed="false">
+            <div class="layer__top">
+              <div class="layer__face layer__face--top"></div>
+              <div class="layer__face layer__face--side"></div>
+              <div class="layer__face layer__face--front">
+                <span class="layer__title">Unterstützungssoftware</span>
+                <span class="layer__hint">Compiler · DBMS · Antivirus</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="layer" data-layer="system" aria-pressed="false">
+            <div class="layer__top">
+              <div class="layer__face layer__face--top"></div>
+              <div class="layer__face layer__face--side"></div>
+              <div class="layer__face layer__face--front">
+                <span class="layer__title">Systemsoftware</span>
+                <span class="layer__hint">Betriebssystem · Treiber · Firmware</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="layer layer--hardware" data-layer="hardware" aria-hidden="true">
+            <div class="layer__top">
+              <div class="layer__face layer__face--top"></div>
+              <div class="layer__face layer__face--side"></div>
+              <div class="layer__face layer__face--front">
+                <span class="layer__title">Hardware</span>
+                <span class="layer__hint">CPU · RAM · SSD · GPU</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="packet" id="packet" aria-hidden="true">
+            <span class="packet__inner"></span>
+          </div>
+        </div>
+
+        <div class="axis-hints" aria-hidden="true">
+          <span class="axis-hints__top">↑ Nähe zum Nutzer</span>
+          <span class="axis-hints__bottom">↓ Nähe zur Hardware</span>
+        </div>
+      </div>
+
+      <aside class="panel" aria-live="polite">
+        <div class="panel__head">
+          <h2 class="panel__title" data-bind="title">Datei in Word speichern</h2>
+          <span class="panel__step" data-bind="step"></span>
+        </div>
+
+        <p class="panel__lead" data-bind="lead"></p>
+
+        <ol class="panel__steps" id="steps"></ol>
+
+        <div class="panel__controls" id="controls">
+          <button class="ctrl ctrl--play" id="play">▶ Animation starten</button>
+          <button class="ctrl" id="reset" disabled>↺ Zurück zum Anfang</button>
+          <label class="speed">
+            Tempo
+            <select id="speed">
+              <option value="0.6">0.6×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.6">1.6×</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="panel__static" id="static-info" hidden>
+          <h3 data-bind="staticTitle"></h3>
+          <p data-bind="staticDefinition"></p>
+          <h4>Aufgabe</h4>
+          <p data-bind="staticPurpose"></p>
+          <h4 class="examples-heading">Beispiele</h4>
+          <ul data-bind="staticExamples"></ul>
+          <div id="subcats" class="subcats" hidden></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="page__footer">
+      <span>Lern-App zur Vorlesung „Algorithmen &amp; Software" — Fachwirt Digitalisierung, Frankfurt School</span>
+      <span>Folien 10, 13, 23</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
